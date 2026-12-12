@@ -83,23 +83,23 @@ XYZValue rgbToXYZ(RGBValue color) {
 
     // We then apply a matrix transformation to transform the linear RGB to XYZ. 
     // The transformation matrix is defined below.
-    XYZValue transformation[3] = {
-        XYZValue(
+    ThreeVector transformation[3] = {
+        ThreeVector(
             SRGB_R_x / SRGB_R_y * SRGB_R_SF,
-            1 * SRGB_R_SF,
-            (1 - SRGB_R_x - SRGB_R_y) / SRGB_R_y * SRGB_R_SF
-        ), 
-        XYZValue(
             SRGB_G_x / SRGB_G_y * SRGB_G_SF,
-            1 * SRGB_G_SF,
-            (1 - SRGB_G_x - SRGB_G_y) / SRGB_G_y * SRGB_G_SF
-        ), 
-        XYZValue(
-            SRGB_B_x / SRGB_B_y * SRGB_B_SF,
-            1 * SRGB_B_SF,
+            SRGB_B_x / SRGB_B_y * SRGB_B_SF
+        ),
+        ThreeVector(
+            SRGB_R_SF,
+            SRGB_G_SF,
+            SRGB_B_SF
+        ),
+        ThreeVector(
+            (1 - SRGB_R_x - SRGB_R_y) / SRGB_R_y * SRGB_R_SF,
+            (1 - SRGB_G_x - SRGB_G_y) / SRGB_G_y * SRGB_G_SF,
             (1 - SRGB_B_x - SRGB_B_y) / SRGB_B_y * SRGB_B_SF
         )
-    }; // Declared as a XYZValue array for mathematical semantic reasons
+    }; 
 
     // The transformation matrix is multiplied with the linearized RGB to produce XYZ.
     return color.transform<XYZValue>(transformation);

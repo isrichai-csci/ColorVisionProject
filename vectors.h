@@ -54,9 +54,9 @@ public:
 template <typename T>
 T ThreeVector::transform(const ThreeVector matrix[3]) const {
     return T(
-        x * matrix[0].x + y * matrix[1].x + z * matrix[2].x,
-        x * matrix[0].y + y * matrix[1].y + z * matrix[2].y,
-        x * matrix[0].z + y * matrix[1].z + z * matrix[2].z
+        x * matrix[0].x + y * matrix[0].y + z * matrix[0].z,
+        x * matrix[1].y + y * matrix[1].y + z * matrix[1].z,
+        x * matrix[2].z + y * matrix[2].y + z * matrix[2].z
     );
 }
 

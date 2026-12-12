@@ -19,12 +19,20 @@ std::vector<std::optional<RGBTuple>> parseFile(std::istream& file);
 int main(int argc, char** argv) {
     std::string inputFilename;
     std::string outputFilename;
+    std::string outputImage;
+    std::string flagColor; 
     std::cout << "Specify an input image to read: ";
     std::getline(std::cin, inputFilename);
-    std::cout << "Specify an output file to write ";
+    std::cout << "Specify an output txt to write: ";
     std::getline(std::cin, outputFilename);
+    std::cout << "Specify an output image to write: ";
+    std::getline(std::cin, outputImage);
+    std::cout << "Specify a flag color (format as \"#rrggbbaa\"). Defaults to #ff00ff: ";
+    std::getline(std::cin, flagColor);
+    if (flagColor == "") flagColor = "#ff00ff";
 
-    analyzeImage(inputFilename, outputFilename, argv);
+
+    analyzeImage(inputFilename, outputFilename, outputImage, flagColor, argv);
 
     std::cout << "Problem colors written to " << outputFilename << ".";
 
